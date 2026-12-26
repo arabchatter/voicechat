@@ -1,0 +1,7 @@
+# موقع ثابت مجاني: Render يبنيه وينشره عند كل push
+services:
+  - type: web
+    name: voicechat
+    runtime: static
+    buildCommand: node build.mjs
+    staticPublishPath: ./dist

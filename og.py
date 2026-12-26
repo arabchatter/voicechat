@@ -1,0 +1,7 @@
+# يرسم صورة المشاركة: python og.py
+import pathlib
+from playwright.sync_api import sync_playwright
+with sync_playwright() as p:
+    g = p.chromium.launch().new_page(viewport={'width': 1200, 'height': 630})
+    g.set_content('''<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&display=block" rel=stylesheet><body dir=rtl style="margin:0;height:630px;background:linear-gradient(#cf2f3c,#cf2f3c) right 70px top/4px 100% no-repeat,repeating-linear-gradient(transparent 0 68px,#cfd9f0 68px 70px),#fff;color:#1c3fa8;font:700 62px/1.4 'Aref Ruqaa'"><div style="position:absolute;right:120px;top:70px;font-size:120px" dir="ltr">VoiceChat</div><div style="position:absolute;right:124px;top:300px;color:#1b2440">حاسبة بلوت وهاند وتركس</div><div style="position:absolute;right:124px;top:400px;color:#1b2440;font-size:46px">والمجموع علينا</div><table style="position:absolute;left:80px;top:120px;text-align:center;border-collapse:collapse;font:inherit"><tr><td style="padding:0 40px;border-bottom:4px solid;border-left:4px solid">لنا</td><td style="padding:0 40px;border-bottom:4px solid">لهم</td></tr><tr><td style="border-left:4px solid">16</td><td>0</td></tr><tr><td style="border-left:4px solid">10</td><td>6</td></tr><tr><td style="border-left:4px solid"><span style="border:6px solid #cf2f3c;border-radius:50%;padding:0 26px">26</span></td><td>6</td></tr></table>''', wait_until='networkidle')
+    g.evaluate('document.fonts.ready'); g.screenshot(path=str(pathlib.Path(__file__).parent / 'public/og.png'))
