@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { pages, night } from './pages.mjs';
 process.chdir(fileURLToPath(new URL('.', import.meta.url)));
 // Render يعطي الرابط الفعلي أثناء البناء؛ SITE_URL يغلبه عند ربط دومين خاص
-const site = (process.env.SITE_URL || process.env.RENDER_EXTERNAL_URL || 'https://voicechat.onrender.com').replace(/\/$/, '');
+const site = (process.env.SITE_URL || process.env.RENDER_EXTERNAL_URL || 'https://voicechat-rbm4.onrender.com').replace(/\/$/, '');
 const name = 'VoiceChat', updated = '2026-12-26';
 const hash = f => createHash('sha1').update(readFileSync('public/' + f)).digest('hex').slice(0, 8);
 const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
